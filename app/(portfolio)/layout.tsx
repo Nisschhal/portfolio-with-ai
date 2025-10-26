@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "../globals.css"
 import { ClerkProvider } from "@clerk/nextjs"
 import { SanityLive } from "@/sanity/lib/live"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
+import SidebarToggle from "@/components/SidebarToggle"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +33,15 @@ export default function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          {children}
+          <SidebarProvider>
+            {/* When the sidebar is open, the main content is pushed to the left   */}
+            <SidebarInset>{children}</SidebarInset>
+
+            <AppSidebar side="right" />
+
+            {/* FloatingDock */}
+            <SidebarToggle />
+          </SidebarProvider>
           <SanityLive />
         </body>
       </html>

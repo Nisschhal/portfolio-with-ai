@@ -1,9 +1,9 @@
-import Hero from "./section/Hero"
+import { HeroSection } from "./section/Hero"
 
 const PortfolioContent = () => {
   return (
     <div>
-      <Hero />
+      <HeroSection />
     </div>
   )
 }
